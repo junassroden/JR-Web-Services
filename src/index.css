@@ -1,0 +1,188 @@
+/* Fonts are self-hosted through Fontsource (no Google Fonts request). */
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+/* Poppins and Fraunces have no ₱ glyph. Noto Sans fills in (only the subset is downloaded). */
+@import '@fontsource/noto-sans/latin-ext-400.css';
+@import '@fontsource/noto-sans/latin-ext-600.css';
+
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/* Design tokens (Tailwind v4 reads its theme config from here)        */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-royal: #2b3da6;
+  --color-royal-600: #24348f;
+  --color-deep: #16216b;
+  --color-ink: #0e1650;
+  --color-sun: #f8b800;
+  --color-sun-soft: #ffe58a;
+  --color-cream: #fff8e1;
+  --color-paper: #fcfbf7;
+  --color-mist: #eef0fa;
+  --color-line: #e7e5dd;
+  --color-hair: #ecebe6;
+  --color-muted: #545b84;
+  --color-alert: #e5383b;
+
+  --font-sans: 'Poppins', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Fraunces Variable', 'Noto Sans', ui-serif, Georgia, serif;
+  --font-peso: 'Noto Sans', 'Poppins', sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(14 22 80 / 0.04), 0 8px 24px -12px rgb(14 22 80 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(14 22 80 / 0.05), 0 24px 48px -20px rgb(14 22 80 / 0.25);
+  --shadow-device: 0 40px 80px -30px rgb(14 22 80 / 0.45), 0 12px 24px -12px rgb(14 22 80 / 0.2);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-up: fade-up 0.9s var(--ease-out-soft) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem; /* keeps anchored sections clear of the sticky navbar */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-deep;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-sun-soft);
+    color: var(--color-ink);
+  }
+
+  /* Visible, consistent keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid var(--color-royal);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Components (custom utilities, so they work with variants and @apply) */
+/* ------------------------------------------------------------------ */
+@utility container-x {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-2.5 text-[0.72rem] font-medium tracking-[0.2em] text-royal uppercase;
+  &::before {
+    content: '';
+    @apply size-1.5 rounded-full bg-sun;
+  }
+}
+
+@utility num {
+  @apply font-sans text-xs font-medium tracking-[0.18em] text-muted tabular-nums;
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium whitespace-nowrap transition duration-300 ease-out-soft select-none disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-deep text-white hover:-translate-y-0.5 hover:bg-royal hover:shadow-lift;
+}
+@utility btn-accent {
+  @apply btn bg-sun text-ink hover:-translate-y-0.5 hover:bg-[#ffc727] hover:shadow-lift;
+}
+@utility btn-ghost {
+  @apply btn border border-deep/15 bg-white/60 text-deep hover:-translate-y-0.5 hover:border-deep/30 hover:bg-white;
+}
+
+@utility card {
+  @apply rounded-2xl border border-line/80 bg-white;
+}
+
+@utility field {
+  @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-[0.95rem] text-ink transition placeholder:text-muted/60 hover:border-deep/25 focus:border-royal focus:ring-4 focus:ring-royal/10 focus:outline-none aria-[invalid=true]:border-alert aria-[invalid=true]:ring-alert/10;
+}
+
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-deep;
+}
+
+@utility peso {
+  font-family: var(--font-peso);
+  font-weight: 600;
+}
+
+@utility badge-sample {
+  @apply inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[0.7rem] font-medium tracking-wide text-deep uppercase shadow-sm ring-1 ring-deep/10 backdrop-blur;
+}
+
+@utility skeleton {
+  @apply animate-pulse rounded-xl bg-mist;
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll reveal (see src/components/Reveal.jsx)                       */
+/* ------------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s var(--ease-out-soft),
+    transform 0.9s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect people who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
