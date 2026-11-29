@@ -10,13 +10,13 @@ export default function Logo({ light = false, onClick }) {
       aria-label="JR Web Services, home"
     >
       <span
-        className={`font-sans text-[1.35rem] leading-none font-semibold tracking-tight transition-transform duration-500 ease-out-soft group-hover:-translate-y-px ${light ? 'text-[#9AA8FF]' : 'text-royal'}`}
+        className={`text-[1.35rem] leading-none font-bold tracking-tight transition-transform duration-500 ease-out-soft group-hover:-translate-y-px ${light ? 'text-[#9AA8FF]' : 'text-royal'}`}
         aria-hidden="true"
       >
         &lt;/<span className="text-sun">JR&gt;</span>
       </span>
       <span
-        className={`flex flex-col font-sans text-[0.62rem] leading-[1.15] font-semibold tracking-[0.2em] ${light ? 'text-white' : 'text-deep'}`}
+        className={`flex flex-col font-sans text-[0.62rem] leading-[1.15] font-semibold tracking-[0.2em] ${light ? 'text-white' : 'text-ink'}`}
         aria-hidden="true"
       >
         <span>JR WEB</span>
