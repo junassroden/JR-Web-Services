@@ -6,6 +6,7 @@ import { useProjects } from '../hooks/useApi'
 import { api } from '../lib/api'
 import { CATEGORY_LABELS } from '../lib/format'
 import NotFound from './NotFound'
+import { pageTitle } from '../lib/site'
 
 export default function ProjectPage() {
   const { slug } = useParams()
@@ -32,7 +33,7 @@ export default function ProjectPage() {
   const { project, loading, error, notFound } = state
 
   useEffect(() => {
-    if (project) document.title = `${project.title} (Sample Design) · JR Web Services`
+    if (project) document.title = pageTitle(`${project.title} (Sample Design)`)
   }, [project])
 
   if (notFound) return <NotFound />
@@ -42,9 +43,9 @@ export default function ProjectPage() {
 
   return (
     <article className="pt-[4.5rem]">
-      <div className="bg-gradient-to-b from-cream to-paper">
+      <div className="border-b border-line bg-soft">
         <div className="container-x pt-10 pb-14 sm:pt-14">
-          <Link to="/#work" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-deep">
+          <Link to="/#work" className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-ink">
             <Icon name="arrowLeft" className="size-4" /> Back to all work
           </Link>
 
@@ -70,17 +71,17 @@ export default function ProjectPage() {
               <dl className="animate-fade-up grid grid-cols-2 gap-6 border-t border-line pt-6 text-sm lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
                 <div>
                   <dt className="text-muted">Industry</dt>
-                  <dd className="mt-1 font-medium text-deep">{project.industry}</dd>
+                  <dd className="mt-1 font-medium text-ink">{project.industry}</dd>
                 </div>
                 <div>
                   <dt className="text-muted">Type</dt>
-                  <dd className="mt-1 font-medium text-deep">{CATEGORY_LABELS[project.category]?.replace(/s$/, '')}</dd>
+                  <dd className="mt-1 font-medium text-ink">{CATEGORY_LABELS[project.category]?.replace(/s$/, '')}</dd>
                 </div>
                 <div className="col-span-2">
                   <dt className="text-muted">Built with</dt>
                   <dd className="mt-2 flex flex-wrap gap-2">
                     {project.tech_stack.map((t) => (
-                      <span key={t} className="rounded-full bg-white px-3 py-1 text-xs text-deep ring-1 ring-line">
+                      <span key={t} className="rounded-full bg-white px-3 py-1 text-xs text-ink ring-1 ring-line">
                         {t}
                       </span>
                     ))}
@@ -132,15 +133,36 @@ export default function ProjectPage() {
             )}
           </div>
 
+          {project.post_image && (
+            <figure className="mt-16 grid gap-8 rounded-2xl border border-line bg-soft p-6 sm:p-8 md:grid-cols-[minmax(0,22rem)_1fr] md:items-center md:gap-12">
+              <img
+                src={project.post_image}
+                alt={`${project.title} sample design post graphic`}
+                width="900"
+                height="900"
+                loading="lazy"
+                decoding="async"
+                className="w-full rounded-xl ring-1 ring-ink/10"
+              />
+              <figcaption>
+                <p className="text-sm text-muted">Facebook post</p>
+                <p className="mt-2 text-2xl font-semibold tracking-tight text-ink">How this sample was shared</p>
+                <p className="mt-3 max-w-md text-muted">
+                  Each sample design also gets a post graphic, like the ones on the JR Web Services Facebook page.
+                </p>
+              </figcaption>
+            </figure>
+          )}
+
           <aside className="mt-16 flex flex-col gap-3 rounded-2xl border border-line bg-white p-6 text-sm text-muted sm:flex-row sm:items-center sm:gap-5">
             <Icon name="sparkle" className="size-5 shrink-0 text-royal" />
             <p>
-              <strong className="font-medium text-deep">This is a sample design.</strong> {project.title} is a made-up business. I
+              <strong className="font-medium text-ink">This is a sample design.</strong> {project.title} is a made-up business. I
               created this concept to show what I can build. It is not a real client project.
             </p>
           </aside>
 
-          <div className="mt-16 flex flex-col items-start justify-between gap-8 rounded-3xl bg-deep p-8 text-white sm:p-12 md:flex-row md:items-center">
+          <div className="mt-16 flex flex-col items-start justify-between gap-8 rounded-2xl bg-ink p-8 text-white sm:p-12 md:flex-row md:items-center">
             <div>
               <h2 className="text-3xl text-white sm:text-4xl">Want something like this?</h2>
               <p className="mt-3 text-white/70">Tell me about your business and get a free quote.</p>
@@ -152,7 +174,7 @@ export default function ProjectPage() {
               {next && (
                 <Link
                   to={`/work/${next.slug}`}
-                  className="btn border border-white/20 text-white hover:-translate-y-0.5 hover:bg-white/10"
+                  className="btn-light"
                 >
                   Next: {next.title}
                 </Link>
