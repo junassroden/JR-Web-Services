@@ -4,7 +4,7 @@ import Icon from '../../components/ui/Icon'
 import { api } from '../../lib/api'
 import { formatDate } from '../../lib/format'
 import { useAdminError } from './AdminLayout'
-import StatusBadge, { STATUSES } from './StatusBadge'
+import StatusBadge, { SourceBadge, STATUSES } from './StatusBadge'
 
 export default function Inquiries() {
   const [params, setParams] = useSearchParams()
@@ -85,7 +85,7 @@ export default function Inquiries() {
             aria-pressed={status === f.value}
             onClick={() => setParam({ status: f.value, page: '' })}
             className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm capitalize transition ${
-              status === f.value ? 'bg-deep text-white' : 'bg-white text-muted ring-1 ring-line hover:text-deep'
+              status === f.value ? 'bg-ink text-white' : 'bg-white text-muted ring-1 ring-line hover:text-ink'
             }`}
           >
             {f.label}
@@ -121,6 +121,7 @@ export default function Inquiries() {
                 <tr>
                   <th scope="col" className="px-6 py-3 font-medium">From</th>
                   <th scope="col" className="px-4 py-3 font-medium">Service</th>
+                  <th scope="col" className="px-4 py-3 font-medium">Source</th>
                   <th scope="col" className="px-4 py-3 font-medium">Received</th>
                   <th scope="col" className="px-4 py-3 font-medium">Status</th>
                   <th scope="col" className="px-6 py-3"><span className="sr-only">Open</span></th>
@@ -134,13 +135,14 @@ export default function Inquiries() {
                     className={`cursor-pointer transition-colors hover:bg-paper ${r.status === 'new' ? 'font-medium' : ''}`}
                   >
                     <td className="px-6 py-4">
-                      <span className="block text-deep">{r.name}</span>
+                      <span className="block text-ink">{r.name}</span>
                       <span className="block text-xs font-normal text-muted">
                         {r.email}
                         {r.business_name ? ` · ${r.business_name}` : ''}
                       </span>
                     </td>
                     <td className="px-4 py-4 font-normal text-muted">{r.package?.name ?? 'Not sure yet'}</td>
+                    <td className="px-4 py-4"><SourceBadge source={r.source} /></td>
                     <td className="px-4 py-4 font-normal whitespace-nowrap text-muted">{formatDate(r.created_at)}</td>
                     <td className="px-4 py-4"><StatusBadge status={r.status} /></td>
                     <td className="px-6 py-4 text-right">
@@ -159,12 +161,12 @@ export default function Inquiries() {
                 <li key={r.id}>
                   <Link to={`/admin/inquiries/${r.id}`} className="block px-5 py-4 hover:bg-paper">
                     <span className="flex items-center justify-between gap-3">
-                      <span className={`text-deep ${r.status === 'new' ? 'font-medium' : ''}`}>{r.name}</span>
+                      <span className={`text-ink ${r.status === 'new' ? 'font-medium' : ''}`}>{r.name}</span>
                       <StatusBadge status={r.status} />
                     </span>
                     <span className="mt-1 block text-xs text-muted">{r.email}</span>
                     <span className="mt-1 block text-xs text-muted">
-                      {r.package?.name ?? 'Not sure yet'} · {formatDate(r.created_at)}
+                      {r.package?.name ?? 'Not sure yet'} · {r.source === 'chat_widget' ? 'Chat' : 'Form'} · {formatDate(r.created_at)}
                     </span>
                   </Link>
                 </li>
