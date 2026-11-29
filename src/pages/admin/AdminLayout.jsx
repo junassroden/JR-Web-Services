@@ -55,7 +55,7 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-[#f7f7fb]">
-      <a href="#admin-main" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 rounded-full bg-deep px-4 py-2 text-white">
+      <a href="#admin-main" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 rounded-full bg-ink px-4 py-2 text-white">
         Skip to content
       </a>
       <header className="sticky top-0 z-40 border-b border-line/70 bg-white/90 backdrop-blur">
@@ -65,11 +65,11 @@ export default function AdminLayout() {
             <span className="hidden rounded-full bg-mist px-2.5 py-0.5 text-xs font-medium text-royal sm:inline">Admin</span>
           </div>
           <div className="flex items-center gap-1 sm:gap-3">
-            <Link to="/" className="hidden text-sm text-muted hover:text-deep sm:inline" target="_blank" rel="noreferrer">
+            <Link to="/" className="hidden text-sm text-muted hover:text-ink sm:inline" target="_blank" rel="noreferrer">
               View site
             </Link>
             <span className="hidden text-sm text-muted md:inline">· {user?.name}</span>
-            <button type="button" onClick={onLogout} className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm text-deep hover:bg-mist">
+            <button type="button" onClick={onLogout} className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm text-ink hover:bg-mist">
               <Icon name="logout" className="size-4" /> Log out
             </button>
           </div>
@@ -85,7 +85,7 @@ export default function AdminLayout() {
                     end
                     aria-current={active ? 'page' : undefined}
                     className={`inline-flex items-center gap-2 border-b-2 py-3 text-sm transition-colors ${
-                      active ? 'border-sun text-deep' : 'border-transparent text-muted hover:text-deep'
+                      active ? 'border-sun text-ink' : 'border-transparent text-muted hover:text-ink'
                     }`}
                   >
                     <Icon name={n.icon} className="size-4" /> {n.label}
