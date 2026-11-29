@@ -1,17 +1,18 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../components/ui/Icon'
+import { pageTitle } from '../lib/site'
 
 export default function NotFound() {
   useEffect(() => {
-    document.title = 'Page not found · JR Web Services'
+    document.title = pageTitle('Page not found')
   }, [])
 
   return (
     <section className="relative flex min-h-[80vh] items-center overflow-hidden pt-[4.5rem]">
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-cream to-paper" />
+      
       <div className="container-x py-24 text-center">
-        <p className="font-serif text-[7rem] leading-none text-deep/10 italic sm:text-[10rem]" aria-hidden="true">
+        <p className="text-[7rem] leading-none font-semibold tracking-tighter text-ink/[0.07] sm:text-[10rem]" aria-hidden="true">
           404
         </p>
         <h1 className="-mt-8 text-4xl sm:-mt-12 sm:text-5xl">This page doesn't exist</h1>
