@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import Icon from '../ui/Icon'
 import Logo from '../ui/Logo'
+import { SITE } from '../../lib/site'
 
 export const NAV_LINKS = [
   { id: 'services', label: 'Services' },
@@ -77,18 +78,19 @@ export default function Navbar() {
   // Close the menu when the route changes.
   useEffect(() => setOpen(false), [pathname])
 
-  const href = (id) => (isHome ? `#${id}` : `/#${id}`)
+  // Off the home page, "Contact" goes to the standalone /contact page.
+  const href = (id) => (isHome ? `#${id}` : id === 'contact' ? '/contact' : `/#${id}`)
   const solid = scrolled || open || !isHome
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-500 ease-out-soft ${
-        solid ? 'border-b border-line/70 bg-paper/90 shadow-[0_1px_0_rgb(14_22_80/0.02)] backdrop-blur-md' : 'border-b border-transparent'
+        solid ? 'border-b border-line bg-white/85 backdrop-blur-xl' : 'border-b border-transparent'
       }`}
     >
       <a
         href="#main"
-        className="sr-only rounded-full bg-deep px-4 py-2 text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
+        className="sr-only rounded-full bg-ink px-4 py-2 text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3"
       >
         Skip to content
       </a>
@@ -101,8 +103,8 @@ export default function Navbar() {
               <a
                 href={href(link.id)}
                 aria-current={active === link.id ? 'true' : undefined}
-                className={`relative rounded-full px-3.5 py-2 text-sm transition-colors duration-300 hover:text-deep ${
-                  active === link.id ? 'text-deep' : 'text-muted'
+                className={`relative rounded-full px-3.5 py-2 text-[0.92rem] font-medium transition-colors duration-300 hover:text-ink ${
+                  active === link.id ? 'text-ink' : 'text-muted'
                 }`}
               >
                 {link.label}
@@ -118,13 +120,13 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <a href={href('contact')} className="btn-accent hidden px-5 sm:inline-flex">
+          <a href={href('contact')} className="btn-primary hidden min-h-11 px-5 text-sm sm:inline-flex">
             Get a Quote
           </a>
           <button
             ref={menuButton}
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full text-deep transition hover:bg-mist lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full text-ink transition hover:bg-soft lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
@@ -140,7 +142,7 @@ export default function Navbar() {
         id="mobile-menu"
         ref={panel}
         hidden={!open}
-        className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line/70 bg-paper lg:hidden"
+        className="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line bg-white lg:hidden"
       >
         <ul className="container-x flex flex-col py-6">
           {NAV_LINKS.map((link, i) => (
@@ -148,7 +150,7 @@ export default function Navbar() {
               <a
                 href={href(link.id)}
                 onClick={() => setOpen(false)}
-                className="flex items-center justify-between border-b border-line/70 py-4 font-serif text-2xl text-deep"
+                className="flex items-center justify-between border-b border-line py-4 font-display text-2xl font-bold tracking-tight text-ink"
               >
                 {link.label}
                 <Icon name="arrowRight" className="size-5 text-royal/60" />
@@ -157,12 +159,12 @@ export default function Navbar() {
           ))}
         </ul>
         <div className="container-x pb-10">
-          <a href={href('contact')} onClick={() => setOpen(false)} className="btn-accent w-full">
+          <a href={href('contact')} onClick={() => setOpen(false)} className="btn-primary w-full">
             Get a Quote
           </a>
           <p className="mt-6 text-center text-sm text-muted">
             Or message us on{' '}
-            <a className="text-royal underline underline-offset-4" href="https://m.me/jfwebservice" target="_blank" rel="noreferrer">
+            <a className="text-royal underline underline-offset-4" href={SITE.messenger} target="_blank" rel="noreferrer">
               Messenger
             </a>
           </p>
