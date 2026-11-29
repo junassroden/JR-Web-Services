@@ -4,114 +4,108 @@ import Price from '../ui/Price'
 import Reveal from '../ui/Reveal'
 import SectionHeading from '../ui/SectionHeading'
 
-// Each card shows the lowest live price of the packages it covers (from the API).
+// Each row shows the lowest live price (from the API) of the packages it covers.
 const SERVICES = [
   {
-    title: 'Business Websites',
-    text: 'One to five pages with everything customers look for: services, photos, map and contact buttons.',
-    slugs: ['starter', 'basic', 'standard'],
+    title: 'Websites',
+    text: 'One to five pages with what customers look for: services, photos, a map and contact buttons. Hand-coded on request.',
+    match: (p) => p.category === 'website' && p.slug !== 'wordpress-website',
     target: '#pricing',
-    link: 'See plans',
   },
   {
-    title: 'Custom Coded Websites',
-    text: 'Hand-coded in HTML, CSS, JavaScript and PHP. No page builder, nothing you don’t need.',
-    slugs: ['custom-website'],
+    title: 'Online stores',
+    text: 'Your own shop with a product catalog, cart, checkout and an admin panel for orders.',
+    match: (p) => p.slug === 'custom-store',
     target: '#pricing',
-    link: 'See pricing',
   },
   {
-    title: 'WordPress Websites',
-    text: 'A site you can update yourself, with pages, a blog and easy editing.',
-    slugs: ['wordpress-website'],
-    target: '#pricing',
-    link: 'See pricing',
-  },
-  {
-    title: 'Online Stores',
-    text: 'Sell online with a product catalog, cart and checkout. Custom built, Shopify or WooCommerce.',
-    category: 'store',
-    target: '#pricing',
-    link: 'See pricing',
-  },
-  {
-    title: 'Custom Systems',
-    text: 'Inventory, POS, booking, attendance, payroll and more, built around how you work.',
-    category: 'system',
+    title: 'Custom systems',
+    text: 'Inventory, POS, booking, attendance, payroll and more, shaped around how your business runs.',
+    match: (p) => p.category === 'system',
     target: '#systems',
-    link: 'See systems',
   },
   {
-    title: 'Updates & Add-ons',
-    text: 'Extra pages, a simple logo, domain and hosting setup, and monthly website updates.',
-    category: 'addon',
+    title: 'WordPress',
+    text: 'A WordPress site you can update yourself, with pages, a blog and easy editing.',
+    match: (p) => p.slug === 'wordpress-website',
+    target: '#pricing',
+  },
+  {
+    title: 'Shopify / WooCommerce',
+    text: 'A store on a trusted e-commerce platform, set up with your products and payments.',
+    match: (p) => p.slug === 'shopify-woocommerce-store',
+    target: '#pricing',
+  },
+  {
+    title: 'Maintenance & add-ons',
+    text: 'Monthly updates, extra pages, a simple logo, and domain and hosting setup.',
+    match: (p) => p.category === 'addon',
     target: '#addons',
-    link: 'See add-ons',
   },
 ]
 
 export default function Services() {
   const { data: packages } = usePackages()
 
-  const from = (s) => {
-    const list = (packages ?? []).filter((p) => (s.slugs ? s.slugs.includes(p.slug) : p.category === s.category))
-    if (!list.length) return null
-    return list.reduce((min, p) => (p.price < min.price ? p : min))
+  const cheapest = (s) => {
+    const list = (packages ?? []).filter(s.match)
+    return list.length ? list.reduce((min, p) => (p.price < min.price ? p : min)) : null
   }
 
   return (
-    <section id="services" aria-labelledby="services-title" className="bg-white py-24 sm:py-32">
-      <div className="container-x">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+    <section id="services" aria-labelledby="services-title" className="section-y bg-paper">
+      <div className="container-x grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
             id="services-title"
+            index="01"
             eyebrow="Services"
-            title="What I can build for you"
-            intro="From a simple one-page site to an online store or a system made just for your business."
+            title={
+              <>
+                What I can <em className="accent text-royal">build</em> for you
+              </>
+            }
+            intro="From a simple one-page site to an online store or a system made for your business."
           />
-          <Reveal>
-            <a href="#contact" className="btn-ghost">
-              Not sure what you need? Ask me
+          <Reveal className="mt-8">
+            <a href="#contact" className="link-arrow">
+              Not sure what you need? Ask me <Icon name="arrowRight" className="size-4" />
             </a>
           </Reveal>
         </div>
 
-        <ul className="mt-14 grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="border-t border-line">
           {SERVICES.map((s, i) => {
-            const cheapest = from(s)
+            const from = cheapest(s)
             return (
-              <Reveal as="li" key={s.title} delay={(i % 3) * 80} className="border-r border-b border-line">
-                <a
-                  href={s.target}
-                  className="group flex h-full flex-col p-7 transition-colors duration-500 hover:bg-paper sm:p-9"
-                >
-                  <span className="num">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="mt-8 text-[1.6rem]">{s.title}</h3>
-                  <p className="mt-3 flex-1 text-[0.95rem] text-muted">{s.text}</p>
-                  <span className="mt-8 flex items-end justify-between gap-4">
-                    <span className="text-sm text-muted">
-                      {cheapest ? (
-                        <>
-                          from{' '}
-                          <Price amount={cheapest.price} suffix={cheapest.price_suffix} className="font-serif text-xl text-deep" />
-                        </>
-                      ) : (
-                        <span className="skeleton inline-block h-5 w-20 align-middle" />
-                      )}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-sm text-royal">
-                      {s.link}
+              <Reveal as="li" key={s.title} delay={i * 50} className="border-b border-line">
+                <a href={s.target} className="group grid grid-cols-[2.5rem_1fr] gap-x-4 py-7 sm:grid-cols-[3rem_1fr_auto] sm:gap-x-6 sm:py-8">
+                  <span className="num pt-1 text-sm text-royal">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-[1.45rem] transition-colors duration-200 group-hover:text-royal sm:text-[1.6rem]">{s.title}</h3>
                       <Icon
-                        name="arrowRight"
-                        className="size-4 transition-transform duration-500 ease-out-soft group-hover:translate-x-1"
+                        name="arrowUpRight"
+                        className="size-5 -translate-x-1 text-royal opacity-0 transition duration-300 ease-out-soft group-hover:translate-x-0 group-hover:opacity-100"
                       />
-                    </span>
+                    </div>
+                    <p className="mt-2 max-w-[34rem] text-[0.98rem] text-muted">{s.text}</p>
+                  </div>
+                  <span className="col-start-2 mt-4 text-sm text-muted sm:col-start-3 sm:mt-1.5 sm:text-right">
+                    {from ? (
+                      <>
+                        <span className="block text-xs">from</span>
+                        <Price amount={from.price} suffix={from.price_suffix} className="text-lg font-semibold text-ink" />
+                      </>
+                    ) : (
+                      <span className="skeleton inline-block h-6 w-16 align-middle" />
+                    )}
                   </span>
                 </a>
               </Reveal>
             )
           })}
-        </ul>
+        </ol>
       </div>
     </section>
   )
