@@ -37,7 +37,7 @@ export default function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-cream to-paper px-5 py-16">
+    <div className="flex min-h-screen items-center justify-center bg-soft px-5 py-16">
       <main className="w-full max-w-sm">
         <div className="text-center">
           <Logo />
@@ -87,7 +87,7 @@ export default function Login() {
           </button>
         </form>
         <p className="mt-6 text-center text-sm">
-          <Link to="/" className="text-muted hover:text-deep">
+          <Link to="/" className="text-muted hover:text-ink">
             ← Back to website
           </Link>
         </p>
