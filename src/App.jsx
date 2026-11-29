@@ -5,6 +5,7 @@ import { AuthProvider } from './context/AuthContext'
 import { InquiryProvider } from './context/InquiryContext'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
+import ContactPage from './pages/ContactPage'
 import ProjectPage from './pages/ProjectPage'
 
 // The admin area is only for the owner, so it's split out of the public bundle.
@@ -32,6 +33,7 @@ export default function App() {
             <Route element={<SiteLayout />}>
               <Route index element={<Home />} />
               <Route path="work/:slug" element={<ProjectPage />} />
+              <Route path="contact" element={<ContactPage />} />
               <Route path="*" element={<NotFound />} />
             </Route>
 
