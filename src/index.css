@@ -1,10 +1,7 @@
 /* Fonts are self-hosted through Fontsource (no Google Fonts request). */
-@import '@fontsource-variable/fraunces/opsz.css';
-@import '@fontsource-variable/fraunces/opsz-italic.css';
-@import '@fontsource/poppins/400.css';
-@import '@fontsource/poppins/500.css';
-@import '@fontsource/poppins/600.css';
-/* Poppins and Fraunces have no ₱ glyph. Noto Sans fills in (only the subset is downloaded). */
+@import '@fontsource-variable/geist';
+@import '@fontsource/instrument-serif/400-italic.css';
+/* Geist and Instrument Serif have no ₱ glyph. Noto Sans fills in (only that subset is downloaded). */
 @import '@fontsource/noto-sans/latin-ext-400.css';
 @import '@fontsource/noto-sans/latin-ext-600.css';
 
@@ -12,29 +9,34 @@
 
 /* ------------------------------------------------------------------ */
 /* Design tokens (Tailwind v4 reads its theme config from here)        */
+/* One cool-gray family, navy ink, one accent (royal), yellow as a rare  */
+/* highlight. No gradients anywhere.                                   */
 /* ------------------------------------------------------------------ */
 @theme {
+  --color-ink: #0e1650;
+  --color-deep: #16216b;
   --color-royal: #2b3da6;
   --color-royal-600: #24348f;
-  --color-deep: #16216b;
-  --color-ink: #0e1650;
   --color-sun: #f8b800;
   --color-sun-soft: #ffe58a;
   --color-cream: #fff8e1;
-  --color-paper: #fcfbf7;
-  --color-mist: #eef0fa;
-  --color-line: #e7e5dd;
-  --color-hair: #ecebe6;
-  --color-muted: #545b84;
-  --color-alert: #e5383b;
+  --color-soft: #f6f7f9;
+  --color-paper: #ffffff;
+  --color-mist: #eceef4;
+  --color-line: #e7e9ee;
+  --color-muted: #5b6475;
+  --color-alert: #c62f32;
 
-  --font-sans: 'Poppins', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Fraunces Variable', 'Noto Sans', ui-serif, Georgia, serif;
-  --font-peso: 'Noto Sans', 'Poppins', sans-serif;
+  --font-sans: 'Geist Variable', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Geist Variable', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', 'Noto Sans', ui-serif, Georgia, serif;
+  --font-peso: 'Noto Sans', 'Geist Variable', sans-serif;
 
-  --shadow-soft: 0 1px 2px rgb(14 22 80 / 0.04), 0 8px 24px -12px rgb(14 22 80 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(14 22 80 / 0.05), 0 24px 48px -20px rgb(14 22 80 / 0.25);
-  --shadow-device: 0 40px 80px -30px rgb(14 22 80 / 0.45), 0 12px 24px -12px rgb(14 22 80 / 0.2);
+  /* Shadows tinted with the navy ink, one light source from above */
+  --shadow-soft: 0 1px 2px rgb(14 22 80 / 0.05), 0 2px 8px -2px rgb(14 22 80 / 0.06);
+  --shadow-lift: 0 1px 2px rgb(14 22 80 / 0.05), 0 16px 32px -16px rgb(14 22 80 / 0.22);
+  --shadow-float: 0 1px 2px rgb(14 22 80 / 0.06), 0 14px 30px -12px rgb(14 22 80 / 0.24);
+  --shadow-device: 0 1px 2px rgb(14 22 80 / 0.06), 0 40px 80px -36px rgb(14 22 80 / 0.4);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -43,7 +45,7 @@
   @keyframes fade-up {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(14px);
     }
     to {
       opacity: 1;
@@ -64,18 +66,34 @@
 
   body {
     @apply bg-paper font-sans text-ink antialiased;
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: 1.0625rem; /* 17px */
+    line-height: 1.7;
+    font-feature-settings: 'ss01';
+  }
+
+  /* Subtle grain so large flat areas don't feel sterile */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   h1,
   h2,
   h3 {
-    @apply font-serif text-deep;
-    font-optical-sizing: auto;
-    letter-spacing: -0.015em;
-    line-height: 1.1;
+    @apply font-display font-semibold text-ink;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
     text-wrap: balance;
+  }
+
+  h3 {
+    letter-spacing: -0.02em;
+    line-height: 1.2;
   }
 
   p {
@@ -99,44 +117,66 @@
 /* Components (custom utilities, so they work with variants and @apply) */
 /* ------------------------------------------------------------------ */
 @utility container-x {
-  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  @apply mx-auto w-full max-w-[75rem] px-5 sm:px-8;
 }
 
-@utility eyebrow {
-  @apply inline-flex items-center gap-2.5 text-[0.72rem] font-medium tracking-[0.2em] text-royal uppercase;
-  &::before {
-    content: '';
-    @apply size-1.5 rounded-full bg-sun;
-  }
+/* Optically: a little more space below than above */
+@utility section-y {
+  @apply pt-24 pb-28 sm:pt-28 sm:pb-32 lg:pt-32 lg:pb-40;
+}
+
+/* One elegant italic serif word inside a sans headline */
+@utility accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+@utility highlight {
+  @apply text-royal;
+}
+
+/* Section label: "01 — Services" in sentence case (replaces all-caps eyebrows) */
+@utility index-label {
+  @apply inline-flex items-center gap-3 text-sm font-medium text-muted;
 }
 
 @utility num {
-  @apply font-sans text-xs font-medium tracking-[0.18em] text-muted tabular-nums;
+  @apply font-sans font-medium tabular-nums;
 }
 
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium whitespace-nowrap transition duration-300 ease-out-soft select-none disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-medium whitespace-nowrap transition duration-200 ease-out-soft select-none active:translate-y-px active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-deep text-white hover:-translate-y-0.5 hover:bg-royal hover:shadow-lift;
+  @apply btn bg-ink text-white hover:bg-royal;
 }
 @utility btn-accent {
-  @apply btn bg-sun text-ink hover:-translate-y-0.5 hover:bg-[#ffc727] hover:shadow-lift;
+  @apply btn bg-sun text-ink hover:bg-[#ffc727];
 }
 @utility btn-ghost {
-  @apply btn border border-deep/15 bg-white/60 text-deep hover:-translate-y-0.5 hover:border-deep/30 hover:bg-white;
+  @apply btn border border-line bg-white text-ink hover:border-ink/30 hover:bg-soft;
+}
+@utility btn-light {
+  @apply btn border border-white/25 text-white hover:bg-white/10;
+}
+
+/* Text link with an animated arrow (tertiary action) */
+@utility link-arrow {
+  @apply inline-flex items-center gap-1.5 font-medium text-ink underline decoration-line decoration-1 underline-offset-[6px] transition-colors hover:text-royal hover:decoration-royal;
 }
 
 @utility card {
-  @apply rounded-2xl border border-line/80 bg-white;
+  @apply rounded-2xl border border-line bg-white;
 }
 
 @utility field {
-  @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-[0.95rem] text-ink transition placeholder:text-muted/60 hover:border-deep/25 focus:border-royal focus:ring-4 focus:ring-royal/10 focus:outline-none aria-[invalid=true]:border-alert aria-[invalid=true]:ring-alert/10;
+  @apply block w-full rounded-xl border border-line bg-white px-4 py-3 text-[0.95rem] text-ink transition placeholder:text-muted/60 hover:border-ink/25 focus:border-royal focus:ring-4 focus:ring-royal/10 focus:outline-none aria-[invalid=true]:border-alert aria-[invalid=true]:ring-alert/10;
 }
 
 @utility label {
-  @apply mb-1.5 block text-sm font-medium text-deep;
+  @apply mb-1.5 block text-sm font-medium text-ink;
 }
 
 @utility peso {
@@ -144,8 +184,13 @@
   font-weight: 600;
 }
 
+/* Small square-ish tag, sentence case */
+@utility tag {
+  @apply inline-flex items-center rounded-md bg-soft px-2 py-0.5 text-xs font-medium text-muted;
+}
+
 @utility badge-sample {
-  @apply inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[0.7rem] font-medium tracking-wide text-deep uppercase shadow-sm ring-1 ring-deep/10 backdrop-blur;
+  @apply inline-flex items-center gap-1.5 rounded-md bg-white/95 px-2 py-1 text-[0.72rem] font-medium text-ink shadow-soft ring-1 ring-ink/10 backdrop-blur;
 }
 
 @utility skeleton {
@@ -153,11 +198,11 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Scroll reveal (see src/components/Reveal.jsx)                       */
+/* Scroll reveal (see src/components/ui/Reveal.jsx)                    */
 /* ------------------------------------------------------------------ */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
   transition:
     opacity 0.9s var(--ease-out-soft),
     transform 0.9s var(--ease-out-soft);
