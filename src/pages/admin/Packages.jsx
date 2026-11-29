@@ -65,11 +65,11 @@ function PackageRow({ pkg, onSaved }) {
         className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left hover:bg-paper"
       >
         <span>
-          <span className={`font-medium ${pkg.is_active ? 'text-deep' : 'text-muted line-through'}`}>{pkg.name}</span>
+          <span className={`font-medium ${pkg.is_active ? 'text-ink' : 'text-muted line-through'}`}>{pkg.name}</span>
           {pkg.is_popular && <span className="ml-2 rounded-full bg-sun-soft px-2 py-0.5 text-xs text-ink">Popular</span>}
           {!pkg.is_active && <span className="ml-2 rounded-full bg-mist px-2 py-0.5 text-xs text-muted">Hidden</span>}
         </span>
-        <span className="shrink-0 text-sm text-deep">
+        <span className="shrink-0 text-sm text-ink">
           {pkg.price_prefix ? `${pkg.price_prefix} ` : ''}₱{formatNumber(pkg.price)}
           {pkg.price_suffix ?? ''}
           <span className="ml-3 text-royal">{open ? 'Close' : 'Edit'}</span>
@@ -104,12 +104,12 @@ function PackageRow({ pkg, onSaved }) {
             <textarea id={fid('features')} rows={4} value={form.features} onChange={set('features')} className="field" />
           </div>
           <div className="flex flex-wrap gap-6 sm:col-span-2">
-            <label className="inline-flex items-center gap-2 text-sm text-deep">
+            <label className="inline-flex items-center gap-2 text-sm text-ink">
               <input type="checkbox" checked={form.is_active} onChange={set('is_active')} className="size-4 accent-royal" />
               Show on website
             </label>
             {pkg.category === 'website' && !pkg.price_prefix && (
-              <label className="inline-flex items-center gap-2 text-sm text-deep">
+              <label className="inline-flex items-center gap-2 text-sm text-ink">
                 <input type="checkbox" checked={form.is_popular} onChange={set('is_popular')} className="size-4 accent-royal" />
                 Mark as “Most Popular”
               </label>
