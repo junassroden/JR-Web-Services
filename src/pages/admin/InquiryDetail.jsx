@@ -4,7 +4,7 @@ import Icon from '../../components/ui/Icon'
 import { api } from '../../lib/api'
 import { formatDate } from '../../lib/format'
 import { useAdminError } from './AdminLayout'
-import StatusBadge, { STATUSES } from './StatusBadge'
+import StatusBadge, { SourceBadge, STATUSES } from './StatusBadge'
 
 export default function InquiryDetail() {
   const { id } = useParams()
@@ -60,7 +60,7 @@ export default function InquiryDetail() {
 
   return (
     <div className="max-w-3xl">
-      <Link to="/admin" className="inline-flex items-center gap-2 text-sm text-muted hover:text-deep">
+      <Link to="/admin" className="inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
         <Icon name="arrowLeft" className="size-4" /> All inquiries
       </Link>
 
@@ -98,31 +98,35 @@ export default function InquiryDetail() {
             <dl className="grid gap-6 text-sm sm:grid-cols-2">
               <div>
                 <dt className="text-muted">Email</dt>
-                <dd className="mt-1 font-medium break-all text-deep">
+                <dd className="mt-1 font-medium break-all text-ink">
                   <a href={`mailto:${inquiry.email}`} className="hover:underline">{inquiry.email}</a>
                 </dd>
               </div>
               <div>
                 <dt className="text-muted">Phone</dt>
-                <dd className="mt-1 font-medium text-deep">
+                <dd className="mt-1 font-medium text-ink">
                   {inquiry.phone ? <a href={`tel:${inquiry.phone.replace(/\s/g, '')}`} className="hover:underline">{inquiry.phone}</a> : '—'}
                 </dd>
               </div>
               <div>
                 <dt className="text-muted">Business</dt>
-                <dd className="mt-1 font-medium text-deep">{inquiry.business_name || '—'}</dd>
+                <dd className="mt-1 font-medium text-ink">{inquiry.business_name || '—'}</dd>
               </div>
               <div>
                 <dt className="text-muted">Service / package</dt>
-                <dd className="mt-1 font-medium text-deep">{inquiry.package?.name ?? 'Not sure yet'}</dd>
+                <dd className="mt-1 font-medium text-ink">{inquiry.package?.name ?? 'Not sure yet'}</dd>
               </div>
               <div>
                 <dt className="text-muted">Budget</dt>
-                <dd className="mt-1 font-medium text-deep">{inquiry.budget || '—'}</dd>
+                <dd className="mt-1 font-medium text-ink">{inquiry.budget || '—'}</dd>
+              </div>
+              <div>
+                <dt className="text-muted">Source</dt>
+                <dd className="mt-1"><SourceBadge source={inquiry.source} /></dd>
               </div>
               <div>
                 <dt className="text-muted">IP address</dt>
-                <dd className="mt-1 font-medium text-deep">{inquiry.ip_address || '—'}</dd>
+                <dd className="mt-1 font-medium text-ink">{inquiry.ip_address || '—'}</dd>
               </div>
               <div className="sm:col-span-2">
                 <dt className="text-muted">Message</dt>
@@ -156,7 +160,7 @@ export default function InquiryDetail() {
 
             {confirming ? (
               <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Confirm delete">
-                <span className="text-sm text-deep">Delete this inquiry for good?</span>
+                <span className="text-sm text-ink">Delete this inquiry for good?</span>
                 <button type="button" onClick={remove} disabled={saving} className="btn bg-alert px-4 py-2 text-white hover:bg-[#c92a2d]">
                   Yes, delete
                 </button>
