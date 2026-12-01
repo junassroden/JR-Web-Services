@@ -4,6 +4,8 @@ A portfolio and lead-generation website for **JR Web Services**, a small busines
 
 Live site: **https://jr-web-services.onrender.com**
 
+For production, set `VITE_API_URL` in the hosting provider's frontend build environment to the public Laravel API URL ending in `/api` (not the Static Site's own URL), then rebuild/redeploy. Vite embeds this value into the frontend bundle.
+
 ## What is this project?
 
 This is the public website of JR Web Services. It does three things:
